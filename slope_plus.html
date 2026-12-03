@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Slope Plus</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#182b49,#070b14 65%);color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;background:#080d18cc;border-bottom:1px solid #263750}
+    h1{font-size:20px;margin:0;letter-spacing:.5px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button,a{border:0;border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none;cursor:pointer}
+    button{background:#36d6ff;color:#07111d}
+    a{background:#253750;color:white}
+    main{width:min(1200px,96vw);margin:22px auto;flex:1;display:flex;flex-direction:column;gap:12px}
+    .frame-wrap{position:relative;flex:1;min-height:480px;border:1px solid #29405d;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 60px #0009}
+    iframe{width:100%;height:100%;min-height:480px;border:0;background:#000}
+    .note{color:#b9c9dd;font-size:13px;line-height:1.5;margin:0 4px}
+    @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.frame-wrap,iframe{min-height:65vh}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SLOPE PLUS</h1>
+    <div class="actions">
+      <button id="full">Fullscreen</button>
+      <a href="https://coweggs.itch.io/slope-plus" target="_blank" rel="noopener">Open on itch.io ↗</a>
+    </div>
+  </header>
+  <main>
+    <div class="frame-wrap" id="game">
+      <iframe
+        src="https://coweggs.itch.io/slope-plus"
+        title="Slope Plus on itch.io"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="note">If the game does not appear here, the itch.io page may block embedding. Use “Open on itch.io” to play it on its official page.</p>
+  </main>
+  <script>
+    document.getElementById('full').addEventListener('click', async () => {
+      const el = document.getElementById('game');
+      try {
+        if (!document.fullscreenElement) await el.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (e) {
+        alert('Fullscreen is unavailable in this browser.');
+      }
+    });
+  </script>
+</body>
+</html>
